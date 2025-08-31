@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Header Hero</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f8f8;
+  }
+
+  /* Top Header */
+  .top-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    height: 2.5cm; /* 2.5cm height */
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  /* Left Nav */
+  .left-nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    font-size: 0.5cm; /* ~19px */
+  }
+
+  .logo {
+    font-weight: bold;
+    font-size: 0.8cm;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #333;
+    padding: 8px 12px;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: #007bff;
+  }
+
+  /* Dropdown */
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 2.5cm;
+    left: 0;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 5px;
+    font-size: 0.45cm;
+    min-width: 180px;
+  }
+
+  .dropdown-content a {
+    display: block;
+    padding: 10px 16px;
+    color: #333;
+  }
+
+  .dropdown-content a:hover {
+    background-color: #f0f0f0;
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  /* Right Nav */
+  .right-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.5cm;
+  }
+
+  .right-nav a {
+    text-decoration: none;
+    color: #333;
+  }
+
+  .right-nav a:hover {
+    color: #007bff;
+  }
+
+  .internet-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .get-started {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.5cm;
+  }
+
+  .get-started:hover {
+    background-color: #0056b3;
+  }
+
+  /* Hero Section */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 80px;
+    background-color: #f8f8f8;
+  }
+
+  .hero-left {
+    max-width: 600px;
+  }
+
+  .hero-left h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 30px;
+  }
+
+  .hero-left p {
+    font-size: 1.4rem;
+    margin-bottom: 40px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+  }
+
+  .primary-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .primary-btn:hover {
+    background-color: #0056b3;
+  }
+
+  .secondary-btn {
+    text-decoration: none;
+    font-weight: 500;
+    color: #007bff;
+    padding: 16px 0;
+  }
+
+  .secondary-btn:hover {
+    text-decoration: underline;
+  }
+
+  .hero-right img {
+    max-width: 600px;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  @media(max-width: 900px){
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      padding: 60px 30px;
+    }
+    .hero-right img {
+      max-width: 100%;
+      margin-top: 40px;
+    }
+  }
+
+  /* Footer Section */
+  .footer {
+    background-color: #ffffff;
+    padding: 30px 50px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    margin-top: 50px;
+  }
+
+  .footer-links {
+    margin-bottom: 15px;
+  }
+
+  .footer-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 500;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-slogan {
+    font-size: 1rem;
+    color: #444;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="left-nav">
+      <span class="logo">LogoName</span>
+      <div class="nav-links">
+        <div class="dropdown">
+          <a href="#">Seed ▾</a>
+          <div class="dropdown-content">
+            <a href="#">Seed Availability</a>
+            <a href="#">Seasonal_Seed</a>
+          </div>
+        </div>
+        <a href="#">Pricing</a>
+      </div>
+    </div>
+
+    <div class="right-nav">
+      <span class="internet-icon">🌐</span>
+      <a href="#">Contact sales</a>
+      <a href="#">Sign up</a>
+      <a href="#">Log in</a>
+      <a href="#" class="get-started">Get started</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left"> 
+      <h1>Find anything.<br>Protect your seeds.</h1>
+      <p>Managing seeds is tough for every farmer, but keeping track of seed varieties, availability, and storage conditions can be a challenge. AgriSeed AI transforms the way farmers handle their seeds, making the process smarter, simpler, and more profitable.</p>
+      <div class="hero-buttons">
+        <a href="#" class="primary-btn">What’s new with Ai →</a>
+        <a href="#" class="secondary-btn">Try free →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.pexels.com/photos/1509534/pexels-photo-1509534.jpeg" alt="Hero image">
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#">Learn More</a> | 
+      <a href="#">Terms & Conditions</a>
+    </div>
+    <div class="footer-slogan">
+      🌱 "Sow smart, grow strong – let AI guard your harvest." 🌾
+    </div>
+  </div>
+
+</body>
+</html>
